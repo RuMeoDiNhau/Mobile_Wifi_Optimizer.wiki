@@ -367,7 +367,7 @@ Low Impact  │                         Handler
 >
 > **Acceptance Criteria:**
 > - Bottom Sheet hiển thị danh sách các vị trí đã đo, sắp xếp theo điểm giảm dần.
-> - Vị trí có điểm cao nhất được trao huy hiệu 🏆 "TỐT NHẤT".
+> - Vị trí có điểm cao nhất được trao huy hiệu  "TỐT NHẤT".
 > - Mỗi vị trí hiển thị: Tên, điểm số, Ping, RSSI, LinkSpeed.
 
 ### 9.2. Nguyên tắc viết Tiêu chí chấp nhận (Acceptance Criteria)
@@ -546,11 +546,11 @@ $$S_{final} = S_{RSSI} \times W_{RSSI} + S_{Ping} \times W_{Ping} + S_{Speed} \t
 
 | Hạng mục | Liên kết |
 |---|---|
-| 🐙 **GitHub Repository** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer |
-| 📖 **GitHub Wiki (trang này)** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer/wiki |
-| 📱 **APK Release** | *(Thêm link sau khi build)* |
-| 🎨 **Figma Prototype** | *(Thêm link nếu có)* |
+|  **GitHub Repository** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer |
+|  **GitHub Wiki (trang này)** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer/wiki |
+|  **APK Release** | *(Thêm link sau khi build)* |
+|  **Figma Prototype** | *(Thêm link nếu có)* |
 
 ---
 
-*📡 Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2024–2025*
+* Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2026–2027*
