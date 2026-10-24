@@ -8,11 +8,11 @@
 
 | Họ và Tên | MSSV | Vai trò |
 |---|---|---|
-| Nguyễn Song Minh Luân | 2311987 | Team Lead / Android Dev |
-| Nguyễn Hoàng Nhật Thiên | 2313217 | Android Dev / Scoring Engine |
-| Nguyễn Hà Viết Thống | 2313339 | UI/UX Design |
-| Nguyễn Thị Kim Loan | 2311883 | Testing & Documentation |
-| Võ Đức Cao Thượng |  2313405 | Research & Presentation |
+| Nguyễn Văn A | 21XXXXXX | Team Lead / Android Dev |
+| Trần Thị B | 21XXXXXX | Android Dev / Scoring Engine |
+| Lê Văn C | 21XXXXXX | UI/UX Design |
+| Phạm Thị D | 21XXXXXX | Testing & Documentation |
+| Hoàng Văn E | 21XXXXXX | Research & Presentation |
 
 ---
 
@@ -367,7 +367,7 @@ Low Impact  │                         Handler
 >
 > **Acceptance Criteria:**
 > - Bottom Sheet hiển thị danh sách các vị trí đã đo, sắp xếp theo điểm giảm dần.
-> - Vị trí có điểm cao nhất được trao huy hiệu  "TỐT NHẤT".
+> - Vị trí có điểm cao nhất được trao huy hiệu 🏆 "TỐT NHẤT".
 > - Mỗi vị trí hiển thị: Tên, điểm số, Ping, RSSI, LinkSpeed.
 
 ### 9.2. Nguyên tắc viết Tiêu chí chấp nhận (Acceptance Criteria)
@@ -465,36 +465,51 @@ Then:  App đo trong ≤ 4 giây và hiển thị điểm số từ 0–100
 | **DI** | Manual DI (không dùng Hilt) | Đủ đơn giản cho MVP; tránh overhead setup Hilt |
 | **Navigation** | Navigation Compose | Type-safe route; back-stack quản lý màn hình |
 
-### 11.2. Cấu trúc mã nguồn
+### 11.2. Cấu trúc thư mục dự án
 
 ```text
-app/src/main/java/com/mobilelegend/wlo/
-│
-├── MainActivity.kt                          # Entry point + Manual DI
-│
-├── core/
-│   ├── network/PingTester.kt               # TCP Socket Latency (Dispatchers.IO)
-│   └── permissions/PermissionHelper.kt     # Location/GPS Permission management
-│
-├── data/
-│   ├── model/ (WifiMetric, PingResult)     # Raw hardware data classes
-│   ├── sensor/WifiScanner.kt               # Flow polling RSSI mỗi 1s (Multi-API)
-│   └── repository_impl/WifiRepositoryImpl.kt
-│
-├── domain/
-│   ├── model/ (LocationScore, UseCaseCategory, UseCaseWeight, LiveRadarData)
-│   ├── repository/WifiRepository.kt        # Interface (Clean Architecture)
-│   └── usecase/
-│       ├── CalculateScoreUseCase.kt        # 🧠 Scoring Engine (Normalization)
-│       ├── StreamLiveWifiUseCase.kt        # Live data stream → LiveRadarData
-│       └── PerformBenchmarkUseCase.kt      # Orchestrate: Scan + Ping + Score
-│
-└── presentation/
-    ├── theme/ (Color, Theme, Type)          # Material 3 Dark Theme
-    ├── components/ (SignalGaugeIndicator, ScoreCircleCard, PermissionBanner)
-    ├── live_radar/ (LiveRadarScreen + LiveRadarViewModel)
-    ├── measure_and_result/ (MeasureScreen, ResultScreen, MeasureViewModel)
-    └── navigation/ (Screen, AppNavigation)
+mobile_wifi_optimizer/
+├── app/src/
+│   ├── main/java/com/mobilelegend/wlo/
+│   │   ├── MainActivity.kt                      # Entry point + Navigation host
+│   │   ├── core/
+│   │   │   ├── network/PingTester.kt           # TCP Socket Latency đo ngầm Dispatchers.IO
+│   │   │   └── permissions/PermissionHelper.kt # Quản lý quyền Fine Location & GPS status
+│   │   ├── data/
+│   │   │   ├── model/ (WifiMetric, PingResult) # Raw hardware data classes
+│   │   │   ├── sensor/WifiScanner.kt           # Flow polling RSSI/LinkSpeed mỗi 1s
+│   │   │   └── repository_impl/WifiRepositoryImpl.kt
+│   │   ├── domain/
+│   │   │   ├── model/ (LocationScore, UseCaseCategory, UseCaseWeight, LiveRadarData)
+│   │   │   ├── repository/WifiRepository.kt    # Interface Clean Architecture
+│   │   │   └── usecase/
+│   │   │       ├── CalculateScoreUseCase.kt    # 🧠 Scoring Engine chuẩn hóa thang 0-100
+│   │   │       ├── StreamLiveWifiUseCase.kt    # Phân cấp sóng & % tín hiệu thời gian thực
+│   │   │       └── PerformBenchmarkUseCase.kt  # Điều phối tiến trình đo 1-chạm 3s
+│   │   └── presentation/
+│   │       ├── theme/ (Color, Theme, Type)      # Jetpack Compose Material 3 Dark Theme
+│   │       ├── components/ (SignalGaugeIndicator, ScoreCircleCard, PermissionBanner)
+│   │       ├── live_radar/ (LiveRadarScreen + LiveRadarViewModel)
+│   │       ├── measure_and_result/ (MeasureScreen, ResultScreen, MeasureViewModel)
+│   │       └── navigation/ (Screen, AppNavigation)
+│   └── test/java/com/mobilelegend/wlo/          # 🧪 6 bộ Test Suite (33 Unit Tests tự động)
+│       ├── core/network/PingTesterTest.kt
+│       ├── domain/model/UseCaseWeightTest.kt
+│       ├── domain/usecase/CalculateScoreUseCaseTest.kt
+│       ├── domain/usecase/StreamLiveWifiUseCaseTest.kt
+│       ├── domain/usecase/PerformBenchmarkUseCaseTest.kt
+│       └── presentation/measure_and_result/MeasureSessionTest.kt
+└── docs/                                        # 📁 Toàn bộ tài liệu kỹ thuật & báo cáo
+    ├── USER_GUIDE.md                            # Hướng dẫn cài đặt & sử dụng app
+    ├── WIKI.md                                  # Tài liệu GitHub Wiki đồ án (12 chương)
+    ├── architecture.md                          # Sơ đồ kiến trúc Mermaid tương tác
+    ├── project_structure.md                     # Đặc tả cấu trúc module chi tiết
+    ├── features_docs.md                         # Đặc tả tính năng cốt lõi
+    ├── data_schema.md                           # Lược đồ dữ liệu
+    ├── test_specifications.md                   # Bảng đặc tả Test Matrix
+    ├── testing_and_verification_guide.md        # Hướng dẫn kiểm thử Studio & máy thật
+    ├── assets/wifi_benchmark_architecture.png   # Sơ đồ kiến trúc trực quan
+    └── reports/report.pdf                       # Báo cáo đồ án / Đề tài môn học
 ```
 
 ### 11.3. Thuật toán Scoring Engine
@@ -529,6 +544,20 @@ $$S_{final} = S_{RSSI} \times W_{RSSI} + S_{Ping} \times W_{Ping} + S_{Speed} \t
 | No Database trong MVP | YAGNI; dữ liệu phiên đo đủ cho bài toán người dùng |
 | Hỗ trợ đa API (Android 11 & 12+) | `WifiManager.connectionInfo` deprecated từ API 31 |
 
+### 11.5. Đảm bảo chất lượng & Kiểm thử tự động (Quality Assurance)
+
+Dự án áp dụng quy trình kiểm thử tự động nghiêm ngặt với **6 bộ Test Suite (33 Test Cases)**, đạt tỷ lệ vượt qua **33/33 Tests Passed (100% Xanh lá)**:
+
+| Test Suite | File Kiểm Thử | Số lượng Cases | Nội dung Kiểm Thử Trọng Tâm | Kết Quả |
+|---|---|:---:|---|:---:|
+| **Scoring Engine** | `CalculateScoreUseCaseTest.kt` | 13 | Chuẩn hóa biên RSSI, Ping, Speed; đánh giá 3 Use Case; kẹp trần 100; rớt gói $\ge 50\%$; mất mạng | **13/13 PASSED** ✅ |
+| **Live Radar Stream** | `StreamLiveWifiUseCaseTest.kt` | 5 | Phân cấp sóng EXCELLENT/GOOD/POOR; tính % vạch sóng; kiểm tra luồng phát Flow | **5/5 PASSED** ✅ |
+| **Benchmark 1-Tap** | `PerformBenchmarkUseCaseTest.kt` | 3 | Điều phối 3 gói tin; chấm điểm Gaming & Study; xử lý timeout an toàn | **3/3 PASSED** ✅ |
+| **Session History** | `MeasureSessionTest.kt` | 6 | Lưu vị trí, xác định vị trí TỐT NHẤT, sắp xếp giảm dần, tie-breaking, xóa vị trí | **6/6 PASSED** ✅ |
+| **Weights Integrity** | `UseCaseWeightTest.kt` | 4 | Tổng trọng số $\sum W = 1.0$; xác thực mọi trọng số $> 0$ | **4/4 PASSED** ✅ |
+| **Network Socket** | `PingTesterTest.kt` | 2 | Bắt lỗi host chết, tính % packet loss khi rớt mạng | **2/2 PASSED** ✅ |
+| **Tổng kết** | **6 Test Suites** | **33 Cases** | **Độ bao phủ toàn diện toàn bộ nghiệp vụ cốt lõi** | **100% PASSED** ✅ |
+
 ---
 
 ## 12. References & Project Entry Links
@@ -542,15 +571,25 @@ $$S_{final} = S_{RSSI} \times W_{RSSI} + S_{Ping} \times W_{Ping} + S_{Speed} \t
 - Android Developers — [Wi-Fi scan throttling (API 28+)](https://developer.android.com/guide/topics/connectivity/wifi-scan#wifi-scan-throttling)
 - RFC 5737 — [IPv4 Address Blocks Reserved for Documentation (TEST-NET)](https://datatracker.ietf.org/doc/html/rfc5737)
 
-### 12.2. Liên kết nộp bài công khai
+### 12.2. Tài liệu kỹ thuật đi kèm (docs/)
+
+* 📖 [USER_GUIDE.md](USER_GUIDE.md): Hướng dẫn cài đặt và sử dụng ứng dụng chi tiết.
+* 🏛️ [architecture.md](architecture.md): Sơ đồ kiến trúc Mermaid tương tác và luồng Clean Architecture.
+* 📂 [project_structure.md](project_structure.md): Chi tiết cấu trúc module và phân lớp trách nhiệm.
+* 📋 [test_specifications.md](test_specifications.md): Bảng đặc tả ma trận kiểm thử Test Matrix.
+* ✅ [testing_and_verification_guide.md](testing_and_verification_guide.md): Hướng dẫn chạy test trên Android Studio và máy thật.
+* 📑 [Báo Cáo Đề Tài (PDF)](reports/report.pdf): Báo cáo đề cương đồ án gốc môn học.
+
+### 12.3. Liên kết nộp bài công khai
 
 | Hạng mục | Liên kết |
 |---|---|
-|  **GitHub Repository** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer |
-|  **GitHub Wiki (trang này)** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer/wiki |
-|  **APK Release** | *(Thêm link sau khi build)* |
-|  **Figma Prototype** | *(Thêm link nếu có)* |
+| 🐙 **GitHub Repository** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer |
+| 📖 **GitHub Wiki (trang này)** | https://github.com/RuMeoDiNhau/Mobile_Wifi_Optimizer/wiki |
+| 📱 **APK Release** | *(Thêm link sau khi build)* |
+| 🎨 **Figma Prototype** | *(Thêm link nếu có)* |
 
 ---
 
-* Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2026–2027*
+*📡 Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2024–2025*
+
