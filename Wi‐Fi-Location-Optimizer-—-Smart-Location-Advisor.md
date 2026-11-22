@@ -8,11 +8,11 @@
 
 | Họ và Tên | MSSV | Vai trò |
 |---|---|---|
-| Nguyễn Văn A | 21XXXXXX | Team Lead / Android Dev |
-| Trần Thị B | 21XXXXXX | Android Dev / Scoring Engine |
-| Lê Văn C | 21XXXXXX | UI/UX Design |
-| Phạm Thị D | 21XXXXXX | Testing & Documentation |
-| Hoàng Văn E | 21XXXXXX | Research & Presentation |
+| Nguyễn Song Minh Luân | 2311987 | Team Lead / Android Dev |
+| Nguyễn Hoàng Nhật Thiên | 2313217 | Android Dev / Scoring Engine |
+| Nguyễn Hà Viết Thống | 2313339 | UI/UX Design |
+| Nguyễn Thị Kim Loan | 2311883 | Testing & Documentation |
+| Võ Đức Cao Thượng | 2313405 | Research & Presentation |
 
 ---
 
@@ -591,5 +591,5 @@ Dự án áp dụng quy trình kiểm thử tự động nghiêm ngặt với **
 
 ---
 
-*📡 Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2024–2025*
+*📡 Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2026–2027*
 
