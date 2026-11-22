@@ -591,5 +591,5 @@ Dự án áp dụng quy trình kiểm thử tự động nghiêm ngặt với **
 
 ---
 
-*📡 Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2024–2025*
+*📡 Wi-Fi Location Optimizer — Môn: Phát triển Ứng dụng trên Thiết bị Di động — Năm học 2026–2027*
 
